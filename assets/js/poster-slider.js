@@ -1,8 +1,4 @@
-/* 포스터 상세페이지 이미지 슬라이더 — 메인 포스터 + 상세컷을 스와이프/클릭으로 넘겨봄(인스타그램 게시물 방식).
-   상세컷(2번째 슬라이드부터)은 CSS에서 4:5로 고정 크롭.
-   1번째 슬라이드(메인 포스터)만 다른 상세페이지처럼 원본 비율 그대로 보여주기 위해,
-   메인 이미지가 보일 때만 viewport의 aspect-ratio를 원본 비율로 바꿔치기한다.
-   [data-slider]가 없는 일반 상세페이지(이미지 1장)에서는 아무 동작도 하지 않는다. */
+/* 상세페이지 이미지 슬라이더: 메인 포스터는 원본 비율, 상세컷은 4:5 */
 (function () {
   function setup(slider) {
     var viewport = slider.querySelector('.poster-slider-viewport');

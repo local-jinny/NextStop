@@ -266,7 +266,7 @@
     cards.forEach(function (card) { card.classList.add('is-visible'); });
   } else {
     var lastScrollY = window.scrollY;
-    var STAGGER = 0.14; // 카드 하나당 순차 지연(초) — 클수록 한 줄이 천천히 훑듯 나타남
+    var STAGGER = 0.14; // 카드 하나당 순차 지연(초)
 
     var observer = new IntersectionObserver(function (entries) {
       var scrollingUp = window.scrollY < lastScrollY;

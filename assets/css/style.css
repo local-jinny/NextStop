@@ -1,5 +1,5 @@
 /* ============================================================
-   포스터 아카이브 — 솔리드 네이비 컬러 시스템
+   환승역: NEXT STOP 포스터 아카이브
    ============================================================ */
 
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Righteous&family=Do+Hyeon&display=swap');
@@ -18,10 +18,7 @@
   --sub: #f9ddaf;
 
   --font: 'Noto Sans KR', sans-serif;
-  /* 제목/강조 문구 전용(작품 제목, Platform 배지, PREV·NEXT 제목, 인트로 문구 등) —
-     레트로 트랜짓 사이니지 느낌의 폰트. 영문은 Righteous, 한글은 Do Hyeon
-     (둘 다 둥글둥글+단일 굵기라 톤이 자연스럽게 맞음), 둘 다 커버 못 하는 문자만
-     --font(Noto Sans KR)로 최종 폴백된다.
+  /* 제목용 폰트: 영문 Righteous, 한글 Do Hyeon, 그 밖의 문자는 Noto Sans KR
      두 폰트 모두 구글폰트에 단일 굵기(400)만 있어 font-weight를 올리면 브라우저가
      가짜 볼드(synthetic bold)를 만들어 뭉개져 보이므로, 이 폰트를 쓰는 곳은 전부 400으로 둔다. */
   --font-title: 'Righteous', 'Do Hyeon', var(--font);
@@ -52,7 +49,7 @@ html, body {
 body {
   min-height: 100vh;
   background-color: var(--navy);
-  /* 별: 260x520 타일 안에 두 줄(0-260, 260-520)을 절반폭만큼 어긋나게 배치 — 벽돌/벌집 느낌 */
+  /* 별 패턴: 260x520 타일에 두 줄을 반 칸씩 어긋나게 배치 */
   background-image:
     radial-gradient(circle at 18px 32px, rgba(255, 255, 255, 0.765) 1.5px, transparent 1.5px),
     radial-gradient(circle at 52px 90px, rgba(255, 255, 255, 0.51) 1px, transparent 1px),
@@ -184,8 +181,7 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; margin: 0; }
   border-color: var(--sub);
   color: var(--navy);
 }
-/* 랜덤 환승 버튼 — 텍스트 대신 아이콘만, 배경 박스는 signboard와 동일하게 유지.
-   height는 .signboard에서 그대로 물려받아 다른 헤더 버튼과 항상 같은 높이를 유지한다. */
+/* 랜덤 환승 버튼 (아이콘) */
 .signboard-icon {
   padding: 0 9px;
 }
@@ -194,8 +190,7 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; margin: 0; }
   width: 20px;
   height: 20px;
 }
-/* 헤더 버튼 모바일 축소 — .signboard 기본 규칙보다 뒤에 있어야 height가 실제로 덮어써진다
-   (동일 specificity일 때 소스 순서상 나중 규칙이 이기므로, 미디어쿼리가 앞서 있으면 무시됨) */
+/* 헤더 버튼 모바일 크기 (.signboard 규칙보다 뒤에 둔다) */
 @media (max-width: 600px) {
   .signboard { height: 34px; padding: 0 12px; font-size: 0.7rem; }
   .signboard-icon { padding: 0 8px; }
@@ -232,8 +227,7 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; margin: 0; }
   z-index: 1;
 }
 
-/* 사인포스트 일러스트 — 화면1(타이틀)에서만, 화면 크기에 따라 위치/크기 변형
-   top 기준 고정 오프셋으로 앵커링 — 헤더에 잘리거나 하단에 뜨는 것을 방지 */
+/* 사인포스트 일러스트 (타이틀 화면) */
 @keyframes hubEnter {
   from { opacity: 0; transform: translateY(28px) rotate(10deg); }
   to { opacity: var(--hub-opacity, 1); transform: translateY(0) rotate(0deg); }
@@ -261,7 +255,7 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; margin: 0; }
   }
 }
 
-/* 초승달 / 계단 장식 — 모바일에서는 아예 표시하지 않음(hub처럼 투명도 조절 아님) */
+/* 초승달, 계단 장식 (모바일에서는 숨김) */
 @keyframes moonEnter {
   from { opacity: 0; transform: translateX(-40px) rotate(-10deg); }
   to { opacity: 1; transform: translateX(0) rotate(0deg); }
@@ -480,9 +474,7 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; margin: 0; }
   margin-top: 40px;
   align-items: start;
 }
-/* 벽돌형(지그재그) 배치 — transform은 오직 wrapper(.poster-cell)에만 적용해서
-   .poster-card 자체의 등장/hover 애니메이션용 transform과 절대 겹치지 않게 분리한다.
-   4열 기준 1·3열(홀수 열)만 아래로 내려서 2·4열과 높이 차이를 만든다. */
+/* 벽돌형 배치: 홀수 열을 아래로 내린다 (transform은 .poster-cell에만) */
 .poster-cell {
   min-width: 0;
 }
@@ -510,8 +502,7 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; margin: 0; }
   .poster-card .meta .num { font-size: 0.68rem; }
 }
 
-/* 카드 회전 각도(--tilt)는 커스텀 프로퍼티라 자식으로 상속되므로
-   wrapper(.poster-cell)의 실제 그리드상 순번 기준으로 지정해야 카드마다 각도가 달라진다. */
+/* 카드 기울기 */
 .poster-cell:nth-child(6n+1) { --tilt: -1.6deg; }
 .poster-cell:nth-child(6n+2) { --tilt: 1.8deg; }
 .poster-cell:nth-child(6n+3) { --tilt: -0.7deg; }
@@ -519,8 +510,7 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; margin: 0; }
 .poster-cell:nth-child(6n+5) { --tilt: -2deg; }
 .poster-cell:nth-child(6n) { --tilt: 0.9deg; }
 
-/* .poster-reveal: 스크롤 등장/역방향 애니메이션 전용(느린 0.85s) — hover와 절대 같은 transform을 공유하지 않도록
-   .poster-card(hover 전용, 빠른 transition)와 분리했다. 등장 애니메이션 타이밍은 이 블록만 건드리면 된다. */
+/* 스크롤 등장 애니메이션 (hover는 .poster-card) */
 .poster-reveal {
   opacity: 0;
   transform: translateY(32px) rotate(var(--tilt, -1.5deg));
@@ -642,10 +632,7 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; margin: 0; }
 }
 
 /* ---------- 상세페이지 이미지 슬라이더 (메인 포스터 + 상세컷, 인스타그램 게시물 방식) ---------- */
-/* 상세컷(2번째 슬라이드부터)은 인스타그램 피드처럼 4:5로 고정 크롭.
-   1번째 슬라이드(메인 포스터)만 다른 상세페이지처럼 원본 비율 그대로 — poster-slider.js가
-   메인 이미지가 활성화될 때 viewport의 aspect-ratio를 원본 비율로 바꿔치기하고,
-   그 외 슬라이드에서는 아래 기본값 4/5로 되돌린다. */
+/* 메인 포스터는 원본 비율, 상세컷은 4:5 */
 .poster-slider-viewport {
   position: relative;
   border-radius: 4px;
@@ -769,7 +756,7 @@ h1, h2, h3 { font-family: var(--font); font-weight: 600; margin: 0; }
   white-space: nowrap;
 }
 
-/* 전광판(split-flap) 숫자 — 시현용 */
+/* 전광판(split-flap) 숫자 */
 .tag-label {
   font-family: var(--font-title);
   font-weight: 400;

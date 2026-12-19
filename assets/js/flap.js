@@ -1,4 +1,4 @@
-/* 전광판(split-flap) 숫자 애니메이션 — .flap 요소를 찾아 data-target 값으로 철컥거리며 착지시킴 */
+/* 전광판(split-flap) 숫자 애니메이션 */
 (function () {
   var CHARS = '0123456789';
 
